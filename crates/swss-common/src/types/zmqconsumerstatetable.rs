@@ -48,11 +48,11 @@ impl ZmqConsumerStateTable {
         // SAFETY: This fd represents the underlying ZMQ socket, which should stay alive
         // as long as this object does.
         unsafe {
-            let fd = swss_try!(p_fd => SWSSZmqConsumerStateTable_getFd(self.ptr, p_fd))?;
+            let fd: i32 = swss_try!(p_fd => SWSSZmqConsumerStateTable_getFd(self.ptr, p_fd))?;
             if fd == -1 {
                 return Err(Exception::new("Invalid file descriptor: -1"));
             }
-            let fd = BorrowedFd::borrow_raw(fd);
+            let fd = BorrowedFd::borrow_raw(fd as i32);
             Ok(fd)
         }
     }
