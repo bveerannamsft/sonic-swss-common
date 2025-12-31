@@ -37,8 +37,8 @@ impl ConsumerStateTable {
         // SAFETY: This fd represents the underlying redis connection, which should stay alive
         // as long as the DbConnector does.
         unsafe {
-            let fd = swss_try!(p_fd => SWSSConsumerStateTable_getFd(self.ptr, p_fd))?;
-            let fd = BorrowedFd::borrow_raw(fd.try_into().unwrap());
+            let fd: i32 = swss_try!(p_fd => SWSSConsumerStateTable_getFd(self.ptr, p_fd))?.try_into().unwrap();
+            let fd = BorrowedFd::borrow_raw(fd as i32);
             Ok(fd)
         }
     }

@@ -48,8 +48,8 @@ impl ZmqConsumerStateTable {
         // SAFETY: This fd represents the underlying zmq socket, which should remain alive as long as there
         // is a listener (i.e. a ZmqConsumerStateTable)
         unsafe {
-            let fd = swss_try!(p_fd => SWSSZmqConsumerStateTable_getFd(self.ptr, p_fd))?;
-            let fd = BorrowedFd::borrow_raw(fd.try_into().unwrap());
+            let fd: i32 = swss_try!(p_fd => SWSSZmqConsumerStateTable_getFd(self.ptr, p_fd))?.try_into().unwrap();
+            let fd = BorrowedFd::borrow_raw(fd as i32);
             Ok(fd)
         }
     }
